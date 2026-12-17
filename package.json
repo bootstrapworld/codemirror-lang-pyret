@@ -1,0 +1,36 @@
+{
+  "name": "@bootstrapworld/codemirror-lang-pyret",
+  "version": "0.0.0",
+  "description": "Pyret language support for CodeMirror 6: syntax highlighting and indentation, in the colors of pyret.bootstrapworld.org",
+  "keywords": ["pyret", "codemirror", "codemirror-6", "editor", "syntax", "education"],
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" }
+  },
+  "sideEffects": false,
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --format=esm --external:@codemirror/* --external:@lezer/* --outfile=dist/index.js && esbuild src/index.ts --bundle --format=cjs --external:@codemirror/* --external:@lezer/* --outfile=dist/index.cjs",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@codemirror/language": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@lezer/highlight": "^1.0.0"
+  },
+  "devDependencies": {
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.36.0",
+    "@lezer/highlight": "^1.2.0",
+    "codemirror": "5.58.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
