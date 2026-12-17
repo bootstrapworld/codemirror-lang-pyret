@@ -341,13 +341,13 @@ type LineState = {
   lastToken?: string;
 };
 
-const DELIM_NONE = 0;
-const DELIM_OPENING = 1;
-const DELIM_CLOSING = 2;
-const DELIM_SUBKEYWORD = 3;
-const DELIM_OPEN_CONTD = 4;
-const DELIM_SUB_CONTD = 6;
-const DELIM_FOLD_OPEN_CONTD = 7;
+export const DELIM_NONE = 0;
+export const DELIM_OPENING = 1;
+export const DELIM_CLOSING = 2;
+export const DELIM_SUBKEYWORD = 3;
+export const DELIM_OPEN_CONTD = 4;
+export const DELIM_SUB_CONTD = 6;
+export const DELIM_FOLD_OPEN_CONTD = 7;
 
 type Tokenizer = (stream: Stream, state: PyretState) => string | null;
 

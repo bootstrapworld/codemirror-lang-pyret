@@ -42,10 +42,17 @@ character and the indentation of every line.
 
 The colors are the site's `default` theme; the other themes (dark, high contrast...) are not included.
 
+## Folding
+
+`pyret()` includes a fold service, ported from the CM5 mode's fold helper (`pyret-fold.js`): a line that opens a block (`fun`, `if`,
+`data`, `check`, `[`, `{`...) folds from its opening keyword to the `end` (or `]`, `}`) that closes it; parentheses do not fold.
+Add CodeMirror's own `foldGutter()` and `keymap.of(foldKeymap)` to show it. `pyret({ fold: false })` leaves it out.
+`test/fold.test.ts` runs the original helper and this one on every line of the sample programs and compares the ranges.
+
 ## Not included
 
-- Folding (the CM5 mode has a fold addon, `pyret-fold.js`).
 - The site's other themes.
+- The CM5 addon's keyword matching (highlighting `fun` and its `end` together); only its folding is ported.
 - A parse tree: the language is a stream parser, as the CM5 mode was. For a Lezer tree of Pyret, and for blocks, see
   [`@bootstrapworld/cmb6-pyret`](https://github.com/bootstrapworld/codemirror-blocks/tree/master/packages/cmb6-pyret).
 

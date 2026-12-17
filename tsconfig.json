@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "es2020", "module": "esnext", "moduleResolution": "bundler", "strict": true,
-    "noEmit": true, "skipLibCheck": true, "lib": ["es2022", "dom"], "types": []
+    "noEmit": true, "skipLibCheck": true, "lib": ["es2022", "dom"], "types": ["node"]
   },
   "include": ["src", "test"]
 }
