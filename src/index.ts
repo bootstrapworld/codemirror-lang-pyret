@@ -18,6 +18,11 @@ import { pyretParser } from "./mode";
 
 export { pyretHighlightStyle, pyretTags, pyretTokenTable } from "./highlight";
 export { pyretFold } from "./fold";
+export {
+  findMatchingKeyword,
+  matchKeywords,
+  type KeywordMatch,
+} from "./match";
 export { pyretParser, type PyretState, type PyretStyle } from "./mode";
 
 /** the language itself: its tokens, indentation and comment syntax */

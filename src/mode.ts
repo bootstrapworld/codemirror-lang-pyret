@@ -34,7 +34,7 @@ const wordRegexp = (words: string[]) =>
 
 const IDENT = /^[a-zA-Z_][a-zA-Z0-9_-]*/;
 
-const OPENING_COLON = [
+export const OPENING_COLON = [
   "reactor",
   "try",
   "ref-graph",
@@ -42,7 +42,7 @@ const OPENING_COLON = [
   "table",
   "load-table",
 ];
-const OPENING_NOCOLON = [
+export const OPENING_NOCOLON = [
   "include from",
   "provide from",
   "fun",
@@ -346,6 +346,7 @@ export const DELIM_OPENING = 1;
 export const DELIM_CLOSING = 2;
 export const DELIM_SUBKEYWORD = 3;
 export const DELIM_OPEN_CONTD = 4;
+export const DELIM_CLOSE_CONTD = 5;
 export const DELIM_SUB_CONTD = 6;
 export const DELIM_FOLD_OPEN_CONTD = 7;
 

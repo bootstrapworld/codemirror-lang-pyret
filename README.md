@@ -49,10 +49,26 @@ The colors are the site's `default` theme; the other themes (dark, high contrast
 Add CodeMirror's own `foldGutter()` and `keymap.of(foldKeymap)` to show it. `pyret({ fold: false })` leaves it out.
 `test/fold.test.ts` runs the original helper and this one on every line of the sample programs and compares the ranges.
 
+## Keyword matching
+
+`matchKeywords()` marks the keyword at the cursor and the ones it goes with, as the site's editor does: put the cursor on or next to
+`fun`, `if`, `else`, `end`... and the keyword, its `else`/`where` sub-keywords and the `end` that closes it are marked together, with
+the region between them tinted. A keyword that does not belong (an `else` after an `else`, an unclosed block) is marked in red.
+Add it beside `bracketMatching()`:
+
+```ts
+extensions: [basicSetup, pyret(), matchKeywords()]
+```
+
+The classes are `cm-matchingKeyword` (with `cm-keyword-open` / `cm-keyword-close`), `cm-matchingKeyword-region` and
+`cm-nonmatchingKeyword`; a default look (the site's) comes with it. The match is looked for in the lines on screen only, as in the
+CM5 editor. `findMatchingKeyword(state, pos)` gives the match itself. `test/match.test.ts` runs the CM5 addon's matcher and this one
+at the delimiters of the sample programs, and at every position of programs with mistakes in them, and compares the matches.
+
 ## Not included
 
 - The site's other themes.
-- The CM5 addon's keyword matching (highlighting `fun` and its `end` together); only its folding is ported.
+- The CM5 addon's cursor commands (`goForwardSexp`, `toMatchingKeyword`...): the matching and the folding are ported, not these.
 - A parse tree: the language is a stream parser, as the CM5 mode was. For a Lezer tree of Pyret, and for blocks, see
   [`@bootstrapworld/cmb6-pyret`](https://github.com/bootstrapworld/codemirror-blocks/tree/master/packages/cmb6-pyret).
 

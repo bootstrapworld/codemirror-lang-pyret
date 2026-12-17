@@ -18,19 +18,23 @@ import {
   pyretParser,
 } from "./mode";
 
-interface Delim {
+export interface Delim {
   from: number;
   to: number;
   /** the kind of delimiter the mode made of it (`DELIM_*`) */
   kind: number;
   style: string;
   text: string;
+  /** the name the mode gave the token (`end`, `)`, `name`...): what the closing token of `provide` is told by */
+  last: string;
+  /** the line it is on (from 0) */
+  line: number;
 }
 
 const tokensCache = new WeakMap<Text, Delim[]>();
 
 /** the tokens of `doc` that have a style, with their delimiter kinds */
-function tokensOf(doc: Text, tabSize: number): Delim[] {
+export function tokensOf(doc: Text, tabSize: number): Delim[] {
   const cached = tokensCache.get(doc);
   if (cached) return cached;
   const out: Delim[] = [];
@@ -53,6 +57,8 @@ function tokensOf(doc: Text, tabSize: number): Delim[] {
           kind: state.lineState.delimType,
           style,
           text: line.text.slice(start, stream.pos),
+          last: state.lastToken ?? "",
+          line: n - 1,
         });
     }
   }
@@ -60,7 +66,7 @@ function tokensOf(doc: Text, tabSize: number): Delim[] {
   return out;
 }
 
-const isDelim = (t: Delim) =>
+export const isDelim = (t: Delim) =>
   t.kind === DELIM_OPENING ||
   t.kind === DELIM_CLOSING ||
   t.kind === DELIM_SUBKEYWORD;
