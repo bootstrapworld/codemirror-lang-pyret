@@ -14,7 +14,8 @@
   "sideEffects": false,
   "files": ["dist", "src"],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --format=esm --external:@codemirror/* --external:@lezer/* --outfile=dist/index.js && esbuild src/index.ts --bundle --format=cjs --external:@codemirror/* --external:@lezer/* --outfile=dist/index.cjs",
+    "prepare": "npm run build",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --format=esm --external:@codemirror/* --external:@lezer/* --outfile=dist/index.js && esbuild src/index.ts --bundle --format=cjs --external:@codemirror/* --external:@lezer/* --outfile=dist/index.cjs",
     "typecheck": "tsc -p . --noEmit",
     "test": "vitest run"
   },
